@@ -1,5 +1,9 @@
 # Open Blaster is an open source crossplatform CLI utility for controlling Sound Blaster sound cards from command line
 
+## Currently supported devices
+
+- Sound Blasterx G6
+
 ## Getting started
 
 ### clone this repository
