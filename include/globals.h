@@ -1,12 +1,12 @@
 #pragma once
-#include <wchar.h>
+#include <cwchar>
+#include <cstdint>
 
-// Only declare (not define!)
-extern const unsigned char RID;
-extern const unsigned char CMD_START;
-extern const unsigned char IDK;
-extern const unsigned short VID;
-extern const unsigned short PID;
+extern const std::uint8_t RID;
+extern const std::uint8_t CMD_START;
+extern const std::uint8_t IDK;
+extern const std::uint16_t VID;
+extern const std::uint16_t PID;
 extern const wchar_t *SN;
 extern int rgb_flag;
 extern int eq_flag;

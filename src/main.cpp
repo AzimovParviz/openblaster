@@ -1,4 +1,7 @@
-#include <stdio.h>
+//
+// Created by rosenberg on 11.10.2025.
+//
+#include <cstdio>
 #include <unistd.h>
 #include <hidapi/hidapi.h>
 #include <json-c/json.h>
@@ -7,10 +10,9 @@
 #include "led_control.h"
 #include "parse_eq_preset.h"
 
-
 int main(int argc, char *argv[]) {
-    int r, g, b = 0;
-    json_object *eq_preset;
+    int r = 0, g = 0, b = 0;
+    json_object *eq_preset = nullptr;
     int opt;
 	if (argc < 2) {
 		fprintf(stderr, "Usage: %s [-r,g,b int value] [-e /path/to/json]\n", argv[0]);
@@ -33,7 +35,7 @@ int main(int argc, char *argv[]) {
             case 'e':
                 eq_preset = json_object_from_file(optarg);
                 if (!eq_preset) {
-                    fprintf("json parsing error: %s", json_util_get_last_err());
+                    fprintf(stderr, "json parsing error: %s", json_util_get_last_err());
                     fprintf(stderr, "EQ preset %s: file not found", optarg);
                 } else {
                     eq_flag = 1;
@@ -46,13 +48,11 @@ int main(int argc, char *argv[]) {
         }
     }
     float speaker_eq_vals[10] = {0};
-    float speaker_preamp = 0.0;
-    float *spa_ptr = &speaker_preamp;
+    float speaker_preamp = 0.0f;
     float phone_eq_vals[10] = {0};
-    float phone_preamp = 0.0;
-    float *ppa_ptr = &phone_preamp;
+    float phone_preamp = 0.0f;
     if (eq_flag) {
-        parse_eq_preset(eq_preset, speaker_eq_vals, phone_eq_vals, spa_ptr, ppa_ptr);
+        parse_eq_preset(eq_preset, speaker_eq_vals, phone_eq_vals, &speaker_preamp, &phone_preamp);
     }
     const int res = hid_init();
     if (res != 0) {
@@ -62,7 +62,7 @@ int main(int argc, char *argv[]) {
 
     hid_device *sbg6 = hid_open(VID, PID, SN);
     // TODO: if color change command, send it 3 times to assure it works. Check the wireshark scan to see what the inbetween packets did
-    if (sbg6 != NULL) {
+    if (sbg6 != nullptr) {
         if (rgb_flag) {
             change_led_static(sbg6, r, g, b);
         }
@@ -70,7 +70,7 @@ int main(int argc, char *argv[]) {
             change_eq(sbg6, speaker_eq_vals, phone_eq_vals, speaker_preamp, phone_preamp);
         }
     } else {
-        printf("Device not found error: %ls\n", hid_error(NULL));
+        printf("Device not found error: %ls\n", hid_error(nullptr));
     }
 
     hid_exit();

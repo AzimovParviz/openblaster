@@ -3,8 +3,9 @@
 //
 
 #include "usb_control.h"
+#include <cstdio>
 
-void write_hid_report_to_device(hid_device *dev, unsigned char cmd[65], size_t cmd_size)
+void write_hid_report_to_device(hid_device *dev, std::uint8_t cmd[65], std::size_t cmd_size)
 {
     for (int i = 0; i < 65; i++) {
         printf("%x", cmd[i]);

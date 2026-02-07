@@ -4,28 +4,28 @@
 #include "eq_control.h"
 #include <hidapi/hidapi.h>
 
-#include <math.h>
-#include <string.h>
+#include <cmath>
+#include <cstring>
 
 #include "raw_cmd.h"
 #include "usb_control.h"
 
-void set_equalizer_band(unsigned char cmd[65], float db, int band) {
+void set_equalizer_band(std::uint8_t cmd[65], float db, int band) {
     // 0x5a, 0x12, 0x07, 0x01, 0x96, 0x0b, 0x00, 0x00
     cmd[4] = 0x01;
     cmd[5] = 0x96; // seems to always be 0x96 when it comes to eq
     // band info, grows by 1 with each consecutive band
     // 0x0a is preamp
     cmd[6] = 0x0b + band;
-    db = floorf(db * 100) / 100;
-    memcpy(&cmd[7], &db, 4);
+    db = std::floorf(db * 100) / 100;
+    std::memcpy(&cmd[7], &db, 4);
 }
 
 //TODO: separate arrays for phones and speakers
-void change_eq(hid_device *dev, float speaker_eq_vals[10], float phone_eq_vals[10], float speaker_preamp, float phone_preamp) {
+void change_eq(hid_device *dev, const float speaker_eq_vals[10], const float phone_eq_vals[10], float speaker_preamp, float phone_preamp) {
     printf("Starting to set EQ settings\n");
-    unsigned char eq_cmd[65];
-    const RAW_CMD eq_cmd_type = SetParameter;
+    std::uint8_t eq_cmd[65];
+    const RAW_CMD eq_cmd_type = RAW_CMD::SetParameter;
     build_raw_cmd(eq_cmd, 65, eq_cmd_type, 0x07);
     printf("Setting pre-amp\n");
     set_equalizer_band(eq_cmd, speaker_preamp, -1);

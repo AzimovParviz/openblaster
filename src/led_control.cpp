@@ -14,22 +14,22 @@
 #include "raw_cmd.h"
 #include "usb_control.h"
 
-void set_led_color_static(unsigned char cmd[65], int r, int g, int b) {
+void set_led_color_static(std::uint8_t cmd[65], int r, int g, int b) {
     // Still no idea what these mean
     cmd[4] = 0x0a;
     cmd[6] = 0x03;
     cmd[7] = 0x01;
     cmd[8] = 0x01;
     cmd[9] = 0xff;
-    cmd[10] = (unsigned char) b;
-    cmd[11] = (unsigned char) g;
-    cmd[12] = (unsigned char) r;
+    cmd[10] = static_cast<std::uint8_t>(b);
+    cmd[11] = static_cast<std::uint8_t>(g);
+    cmd[12] = static_cast<std::uint8_t>(r);
 }
 
 void change_led_static(hid_device *dev, int r, int g, int b) {
     printf("Setting LED colors\n");
-    unsigned char led_cmd[65];
-    const RAW_CMD led_cmd_type = FeatureControl;
+    std::uint8_t led_cmd[65];
+    const RAW_CMD led_cmd_type = RAW_CMD::FeatureControl;
     build_raw_cmd(led_cmd, 65, led_cmd_type, 0x09);
     set_led_color_static(led_cmd, r, g, b);
     write_hid_report_to_device(dev, led_cmd, sizeof(led_cmd));
