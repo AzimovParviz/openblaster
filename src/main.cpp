@@ -1,6 +1,8 @@
 //
 // Created by rosenberg on 11.10.2025.
 //
+#include <QApplication>
+#include <QQmlApplicationEngine>
 #include <cstdio>
 #include <unistd.h>
 #include <hidapi/hidapi.h>
@@ -14,10 +16,13 @@ int main(int argc, char *argv[]) {
     int r = 0, g = 0, b = 0;
     json_object *eq_preset = nullptr;
     int opt;
+
 	if (argc < 2) {
-		fprintf(stderr, "Usage: %s [-r,g,b int value] [-e /path/to/json]\n", argv[0]);
+		fprintf(stderr, "Usage: %s [--ui] [-r,g,b int value] [-e /path/to/json]\n", argv[0]);
 		exit(EXIT_FAILURE);
 	}
+
+    bool show_ui = false;
     while ((opt = getopt(argc, argv, "r:g:b:e:")) != -1) {
         switch (opt) {
             case 'r':
@@ -41,11 +46,31 @@ int main(int argc, char *argv[]) {
                     eq_flag = 1;
                 }
                 break;
-            default:
-                fprintf(stderr, "Usage: %s [-r,g,b int value] [-e /path/to/json]\n",
+			case 'v':
+				verbose_flag = 1;
+				break;
+            case '?':
+                // Check for --ui flag (long option)
+                if (strcmp(argv[optind - 1], "--ui") == 0) {
+                    show_ui = true;
+                    continue;
+                }
+                fprintf(stderr, "Usage: %s [--ui] [-r,g,b int value] [-e /path/to/json]\n",
                         argv[0]);
                 exit(EXIT_FAILURE);
         }
+    }
+
+    if (show_ui) {
+        QApplication app(argc, argv);
+        QQmlApplicationEngine engine;
+        engine.load(QUrl("qrc:/UI/main.qml"));
+        
+        if (engine.rootObjects().isEmpty()) {
+            return -1;
+        }
+        
+        return app.exec();
     }
     float speaker_eq_vals[10] = {0};
     float speaker_preamp = 0.0f;
