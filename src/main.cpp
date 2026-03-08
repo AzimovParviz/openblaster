@@ -4,6 +4,7 @@
 #include <QApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QUrl>
 #include <cstdio>
 #include <getopt.h>
 #include <unistd.h>
@@ -71,8 +72,8 @@ int main(int argc, char *argv[]) {
         qmlRegisterType<LedControl>("LedControl", 1, 0, "LedControl");
         
         // Create instance and expose to QML
-        LedControl ledControl;
-        engine.rootContext()->setContextProperty("ledControl", &ledControl);
+        LedControl *ledControl = new LedControl(&engine);
+        engine.rootContext()->setContextProperty("ledControl", ledControl);
         
         engine.load(QUrl("qrc:/UI/main.qml"));
         

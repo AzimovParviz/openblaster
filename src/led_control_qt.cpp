@@ -4,6 +4,7 @@
 
 #include "led_control_qt.h"
 #include <hidapi/hidapi.h>
+#include <QDebug>
 #include "raw_cmd.h"
 #include "usb_control.h"
 #include "globals.h"
@@ -20,5 +21,8 @@ void LedControl::setLedColor(int r, int g, int b) {
     if (dev != nullptr) {
         write_hid_report_to_device(dev, led_cmd, sizeof(led_cmd));
         hid_close(dev);
+        qDebug() << "LED color set to:" << r << g << b;
+    } else {
+        qDebug() << "Failed to open HID device";
     }
 }

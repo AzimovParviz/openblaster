@@ -5,6 +5,10 @@ import QtQuick.Layouts
 Page {
     title: "LED Control"
 
+    function updatePreview() {
+        previewRect.color = Qt.rgba(rField.text / 255, gField.text / 255, bField.text / 255)
+    }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 20
@@ -64,10 +68,6 @@ Page {
                     border.width: 1
                     border.color: "gray"
                     id: previewRect
-
-                    function updatePreview() {
-                        color = Qt.rgba(rField.text / 255, gField.text / 255, bField.text / 255)
-                    }
                 }
 
                 // Color picker slider
