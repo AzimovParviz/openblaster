@@ -4,6 +4,7 @@
 #include <QApplication>
 #include <QQmlApplicationEngine>
 #include <cstdio>
+#include <getopt.h>
 #include <unistd.h>
 #include <hidapi/hidapi.h>
 #include <json-c/json.h>
@@ -15,15 +16,16 @@
 int main(int argc, char *argv[]) {
     int r = 0, g = 0, b = 0;
     json_object *eq_preset = nullptr;
+
+    static struct option long_options[] = {
+        {"ui",     no_argument,       0, 'u'},
+        {"verbose", no_argument,      0, 'v'},
+        {0, 0, 0, 0}
+    };
+
     int opt;
-
-	if (argc < 2) {
-		fprintf(stderr, "Usage: %s [--ui] [-r,g,b int value] [-e /path/to/json]\n", argv[0]);
-		exit(EXIT_FAILURE);
-	}
-
-    bool show_ui = false;
-    while ((opt = getopt(argc, argv, "r:g:b:e:")) != -1) {
+	bool show_ui = false;
+    while ((opt = getopt_long(argc, argv, "r:g:b:e:v", long_options, 0)) != -1) {
         switch (opt) {
             case 'r':
                 r = atoi(optarg);
@@ -46,16 +48,14 @@ int main(int argc, char *argv[]) {
                     eq_flag = 1;
                 }
                 break;
-			case 'v':
-				verbose_flag = 1;
-				break;
+            case 'v':
+                verbose_flag = 1;
+                break;
+            case 'u':
+                show_ui = true;
+                break;
             case '?':
-                // Check for --ui flag (long option)
-                if (strcmp(argv[optind - 1], "--ui") == 0) {
-                    show_ui = true;
-                    continue;
-                }
-                fprintf(stderr, "Usage: %s [--ui] [-r,g,b int value] [-e /path/to/json]\n",
+                fprintf(stderr, "Usage: %s [--ui] [--verbose] [-r,g,b int value] [-e /path/to/json]\n",
                         argv[0]);
                 exit(EXIT_FAILURE);
         }
