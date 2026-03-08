@@ -1,36 +1,36 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 
 ApplicationWindow {
     width: 800
     height: 480
     visible: true
 
-    Row {
-        anchors.fill: parent
-
+    RowLayout {
         // Sidebar menu
         Column {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
             width: 150
-            height: parent.height
             spacing: 10
             padding: 20
 
             Button {
                 text: "LED control"
-                onClicked: console.log("LED control clicked")
-            }
-
-            Button {
-                text: "EQ control"
-                onClicked: console.log("EQ control clicked")
+                onClicked: stackView.push("qrc:/UI/LedControlPage.qml")
             }
         }
 
         // Main content area
-        Label {
-            text: "hello world!"
-            anchors.centerIn: parent
+        StackView {
+            id: stackView
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            initialItem: Label {
+                text: "hello world!"
+                anchors.centerIn: parent
+            }
         }
     }
 }

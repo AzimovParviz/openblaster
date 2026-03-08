@@ -6,12 +6,23 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include_directories(${PROJECT_SOURCE_DIR}/include)
 
+set(CMAKE_AUTOMOC ON)
+
 find_package(Qt6 REQUIRED COMPONENTS Core Widgets Qml)
 find_package(json-c CONFIG)
 find_package(hidapi CONFIG)
 
-file(GLOB SRC_FILES ${PROJECT_SOURCE_DIR}/src/*.cpp)
-file(GLOB QML_FILES ${PROJECT_SOURCE_DIR}/src/UI/*.qml)
+set(SRC_FILES 
+    ${PROJECT_SOURCE_DIR}/src/main.cpp
+    ${PROJECT_SOURCE_DIR}/src/eq_control.cpp
+    ${PROJECT_SOURCE_DIR}/src/globals.cpp
+    ${PROJECT_SOURCE_DIR}/src/led_control.cpp
+    ${PROJECT_SOURCE_DIR}/src/led_control_qt.cpp
+    ${PROJECT_SOURCE_DIR}/include/led_control_qt.h
+    ${PROJECT_SOURCE_DIR}/src/parse_eq_preset.cpp
+    ${PROJECT_SOURCE_DIR}/src/raw_cmd.cpp
+    ${PROJECT_SOURCE_DIR}/src/usb_control.cpp
+)
 
 qt6_add_resources(QRC_SOURCES src/UI/qml.qrc)
 

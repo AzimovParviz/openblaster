@@ -3,6 +3,7 @@
 //
 #include <QApplication>
 #include <QQmlApplicationEngine>
+#include <QQmlContext>
 #include <cstdio>
 #include <getopt.h>
 #include <unistd.h>
@@ -11,6 +12,7 @@
 #include "eq_control.h"
 #include "globals.h"
 #include "led_control.h"
+#include "led_control_qt.h"
 #include "parse_eq_preset.h"
 
 int main(int argc, char *argv[]) {
@@ -64,6 +66,14 @@ int main(int argc, char *argv[]) {
     if (show_ui) {
         QApplication app(argc, argv);
         QQmlApplicationEngine engine;
+        
+        // Register LedControl class
+        qmlRegisterType<LedControl>("LedControl", 1, 0, "LedControl");
+        
+        // Create instance and expose to QML
+        LedControl ledControl;
+        engine.rootContext()->setContextProperty("ledControl", &ledControl);
+        
         engine.load(QUrl("qrc:/UI/main.qml"));
         
         if (engine.rootObjects().isEmpty()) {
