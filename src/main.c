@@ -1,3 +1,4 @@
+#include <stdlib.h>
 #include <stdio.h>
 #include <unistd.h>
 #include <hidapi/hidapi.h>
@@ -12,6 +13,7 @@ int main(int argc, char *argv[]) {
     int r, g, b = 0;
     json_object *eq_preset;
     int opt;
+	char *end;
 	if (argc < 2) {
 		fprintf(stderr, "Usage: %s [-r,g,b int value] [-e /path/to/json]\n", argv[0]);
 		exit(EXIT_FAILURE);
@@ -19,15 +21,15 @@ int main(int argc, char *argv[]) {
     while ((opt = getopt(argc, argv, "r:g:b:e:")) != -1) {
         switch (opt) {
             case 'r':
-                r = atoi(optarg);
+                r = strtol(optarg, &end, 10);
                 rgb_flag = 1;
                 break;
             case 'g':
-                g = atoi(optarg);
+                g = strtol(optarg, &end, 10);
                 rgb_flag = 1;
                 break;
             case 'b':
-                b = atoi(optarg);
+                b = strtol(optarg, &end, 10);
                 rgb_flag = 1;
                 break;
             case 'e':
